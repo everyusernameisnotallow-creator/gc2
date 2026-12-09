@@ -330,6 +330,14 @@
   init_input = function() {
     var generator, _j, _k, _len1, _len2;
     $(".nano").nanoScroller();
+    $(".upgrade-shop-tab").on("click", function() {
+      var tab = $(this).attr("data-shop-tab");
+      $(".upgrade-shop-tab").removeClass("active").attr("aria-selected", "false");
+      $(this).addClass("active").attr("aria-selected", "true");
+      $(".upgrade-shop-panel").prop("hidden", true);
+      $("#" + tab + "-panel").prop("hidden", false);
+      $(".nano").nanoScroller();
+    });
     for (_j = 0, _len1 = ngens.length; _j < _len1; _j++) {
       generator = ngens[_j];
       $("#generators").append("<div class='generator' id='" + generator.name + "'></div>");
