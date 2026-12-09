@@ -330,14 +330,16 @@
   init_input = function() {
     var generator, _j, _k, _len1, _len2;
     $(".nano").nanoScroller();
-    $(".upgrade-shop-tab").on("click", function() {
+    $(document).off("click.upgradeShopTabs", ".upgrade-shop-tab").on("click.upgradeShopTabs", ".upgrade-shop-tab", function() {
       var tab = $(this).attr("data-shop-tab");
       $(".upgrade-shop-tab").removeClass("active").attr("aria-selected", "false");
       $(this).addClass("active").attr("aria-selected", "true");
-      $(".upgrade-shop-panel").prop("hidden", true);
-      $("#" + tab + "-panel").prop("hidden", false);
+      $(".upgrade-shop-panel").removeClass("active").hide().attr("hidden", true);
+      $("#" + tab + "-panel").addClass("active").show().removeAttr("hidden");
       $(".nano").nanoScroller();
     });
+    $(".upgrade-shop-panel").removeClass("active").hide().attr("hidden", true);
+    $("#generators-panel").addClass("active").show().removeAttr("hidden");
     for (_j = 0, _len1 = ngens.length; _j < _len1; _j++) {
       generator = ngens[_j];
       $("#generators").append("<div class='generator' id='" + generator.name + "'></div>");
