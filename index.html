@@ -71,26 +71,6 @@
 
 		<div id="genbar" class="nano"><div class="nano-content">
 
-			<div id="generators">
-
-				<div class="special-generator" id="cursor">
-					<img style="float: left;" src="img/cursor.png" />
-					<span style="font-size: 200%;" id="cursor_count">0</span> <span class="counter" id="cursor_counter">cursors</span><br />
-					<span style="font-size: 8pt;">Next: <span class="generator-cost" id="cursor_cost">20</span></span>
-				</div>
-
-				<div class="special-generator" id="youngster">
-					<img style="float: left;" src="img/youngster.png" />
-					<span style="font-size: 200%;" id="youngster_count">0</span> <span class="counter" id="youngster_counter">youngsters</span><br />
-					<span style="font-size: 8pt;">Next: <span class="generator-cost" id="youngster_cost">100</span></span>
-				</div>
-
-				<hr />
-
-			</div>
-
-			<hr />
-
 			<section id="upgrade-shop" aria-label="Upgrade shop">
 				<div class="upgrade-shop-heading">
 					<div>
@@ -99,6 +79,22 @@
 				</div>
 					<span class="upgrade-shop-tag">UPGRADES</span>
 				</div>
+			<div class="generator-shop-section">
+				<h3 class="generator-shop-subheading">Generators</h3>
+				<div id="generators">
+					<div class="special-generator" id="cursor">
+						<img src="img/cursor.png" alt="" />
+						<span class="special-generator-count" id="cursor_count">0</span> <span class="counter" id="cursor_counter">cursors</span>
+						<span class="special-generator-next">Next: <span class="generator-cost" id="cursor_cost">20</span></span>
+					</div>
+					<div class="special-generator" id="youngster">
+						<img src="img/youngster.png" alt="" />
+						<span class="special-generator-count" id="youngster_count">0</span> <span class="counter" id="youngster_counter">youngsters</span>
+						<span class="special-generator-next">Next: <span class="generator-cost" id="youngster_cost">100</span></span>
+					</div>
+				</div>
+			</div>
+				<h3 class="generator-shop-subheading upgrade-list-heading">Boost upgrades</h3>
 				<div id="items" aria-live="polite">
 				</div>
 			</section>
