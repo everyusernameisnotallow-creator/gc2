@@ -1420,3 +1420,27 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
   .upgrade-card-name { font-size: .88rem; }
   .upgrade-card-description { font-size: .68rem; }
 }
+
+
+/* Square image thumbnails for upgrade shop entries */
+#items .upgrade-row-image {
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: #111;
+}
+#items .upgrade-row.upgrade-locked .upgrade-row-image {
+  filter: grayscale(1);
+  opacity: .7;
+}
+@media (max-width: 420px) {
+  #items .upgrade-row-image {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}
