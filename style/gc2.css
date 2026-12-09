@@ -1263,3 +1263,160 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	.upgrade-card-name { font-size: .9rem; }
 	.upgrade-card-description { font-size: .7rem; }
 }
+
+
+/* Reference-inspired compact inventory rows with square icon tiles */
+#upgrade-shop {
+  margin: 14px 8px 22px;
+  padding: 14px 12px 12px;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  background: #151515;
+  box-shadow: none;
+}
+.upgrade-shop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 0 10px;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid #3b3b3b;
+  text-align: center;
+}
+.upgrade-shop-heading h2 {
+  margin: 0;
+  color: #f3f3f3;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.upgrade-shop-heading p {
+  margin: 3px 0 0;
+  color: #aaa;
+  font-size: .76rem;
+}
+.upgrade-shop-tag {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  padding: 4px 7px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: #222;
+  color: #ddd;
+  font-size: .56rem;
+  letter-spacing: .12em;
+}
+#items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#items .item.upgrade-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 72px;
+  height: auto;
+  margin: 0;
+  padding: 7px 9px;
+  border: 0;
+  border-left: 2px solid #aaa;
+  border-radius: 3px;
+  background: #252525;
+  box-shadow: none;
+  color: #f2f2f2;
+  text-align: left;
+  transform: none;
+}
+#items .item.upgrade-row:hover,
+#items .item.upgrade-row:focus-visible {
+  background: #303030;
+  border-left-color: #ddd;
+  outline: 1px solid #555;
+}
+.upgrade-row-icon {
+  display: flex;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #555;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #454545, #171717 78%);
+  color: #eee;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.upgrade-row-info {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.upgrade-card-name {
+  color: #f1f1f1;
+  font-size: .96rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.upgrade-card-description {
+  color: #c0c0c0;
+  font-size: .74rem;
+  line-height: 1.25;
+}
+.upgrade-row-action {
+  display: flex;
+  flex: 0 0 auto;
+  max-width: 100px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+.upgrade-card-cost {
+  color: #f3e66a;
+  font-size: .73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.upgrade-card-cost small {
+  color: #bbb;
+  font-size: .55rem;
+}
+.upgrade-buy-label {
+  padding: 3px 7px;
+  border: 1px solid #666;
+  border-radius: 3px;
+  background: #191919;
+  color: #eee;
+  font-size: .57rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+#items .item.upgrade-row.upgrade-locked {
+  opacity: .55;
+  filter: grayscale(1);
+  cursor: not-allowed;
+  border-left-color: #666;
+  background: #202020;
+}
+#items .item.upgrade-row.upgrade-locked:hover {
+  outline: none;
+  transform: none;
+  background: #202020;
+}
+@media (max-width: 420px) {
+  #upgrade-shop { margin: 12px 5px 18px; padding: 10px 8px; }
+  #items .item.upgrade-row { min-height: 68px; gap: 8px; padding: 7px; }
+  .upgrade-row-icon { flex-basis: 48px; width: 48px; height: 48px; }
+  .upgrade-row-action { max-width: 84px; }
+  .upgrade-card-name { font-size: .88rem; }
+  .upgrade-card-description { font-size: .68rem; }
+}
