@@ -334,21 +334,7 @@
       generator = ngens[_j];
       $("#generators").append("<div class='generator' id='" + generator.name + "'></div>");
       $("#" + generator.name).append('<div class="generator-info"></div>');
-      var generator_images = {
-        daycare: "youngster.png",
-        reserve: "reserve.png",
-        farm: "farm.png",
-        fountain: "fountain.png",
-        cave: "planet.png",
-        trench: "planet.png",
-        arceus: "arceus.png",
-        rngabuser: "rngabuser.png",
-        cloninglab: "great_goomy.png",
-        church: "fountain.png",
-        gcminer: "great_goomy.png",
-        photoncollider: "planet.png"
-      };
-      $("#" + generator.name).css("background-image", "url('img/" + (generator_images[generator.name] || (generator.name + ".png")) + "')");
+      $("#" + generator.name).css("background-image", "url('img/" + generator.name + ".png')");
       $("#" + generator.name + " .generator-info").append("<span class='generator-count' id='" + generator.name + "_count'></span><br />			Next: <span class='generator-cost' id='" + generator.name + "_cost'>" + (reprnum(generator.base_cost, "en-US", "short")) + "</span>");
     }
     if ($(window).width() >= 1024) {
@@ -619,11 +605,11 @@
       }
       if (item.locked) {
         if (!$("#" + item.name).length) {
-          $("#items").append("<div class='item upgrade-row upgrade-locked' id='" + item.name + "' aria-disabled='true'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' />" + langs[lang]["" + item.name + "_name"].charAt(0) + "</span><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>LOCKED</span></div></div>");
+          $("#items").append("<div class='item upgrade-row upgrade-locked' id='" + item.name + "' aria-disabled='true'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>LOCKED</span></div></div>");
         }
       } else if (!$("#" + item.name).length || $("#" + item.name).hasClass("upgrade-locked")) {
         $("#" + item.name).remove();
-        $("#items").append("<div class='item upgrade-row' id='" + item.name + "' role='button' tabindex='0' aria-label='Buy upgrade'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' />" + langs[lang]["" + item.name + "_name"].charAt(0) + "</span><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>BUY</span></div></div>");
+        $("#items").append("<div class='item upgrade-row' id='" + item.name + "' role='button' tabindex='0' aria-label='Buy upgrade'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>BUY</span></div></div>");
         $("#tooltips").append("<div class='item-tooltip' id='" + item.name + "_tooltip'></div>");
         $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("<br />Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
         $("#" + item.name + "_tooltip_cost").html(item.cost < 1e12 ? reprnum(Math.floor(item.cost)) : reprnum(Math.floor(item.cost), "long"));
