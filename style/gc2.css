@@ -1598,3 +1598,19 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 #upgrade-shop #generators {
   margin-top: 4px;
 }
+
+
+/* Enforce true tab panels: only the selected shop category is visible */
+#upgrade-shop .upgrade-shop-tabs {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+}
+#upgrade-shop .upgrade-shop-tab {
+  display: block !important;
+}
+#upgrade-shop .upgrade-shop-panel {
+  display: none !important;
+}
+#upgrade-shop .upgrade-shop-panel.active {
+  display: block !important;
+}
