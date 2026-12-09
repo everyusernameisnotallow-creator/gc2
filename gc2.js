@@ -602,7 +602,7 @@
       item = itemlist[_k];
       if (item.locked && item.unlock_condition()) {
         item.locked = false;
-        $("#items").append("				<div class='item' id='" + item.name + "'>					" + item.name + "				</div>			");
+        $("#items").append("<div class='item' id='" + item.name + "' role='button' tabindex='0' aria-label='" + langs[lang]["" + item.name + "_name"] + "'><span class='upgrade-card-kicker'>UPGRADE</span><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-cost-label'>COST</span><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " Goomies</span></div>");
         $("#tooltips").append("<div class='item-tooltip' id='" + item.name + "_tooltip'></div>");
         $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("				<br />				Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies				<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
         $("#" + item.name + "_tooltip_cost").html(item.cost < 1e12 ? reprnum(Math.floor(item.cost)) : reprnum(Math.floor(item.cost), "long"));
@@ -634,6 +634,12 @@
             }
           };
         })(item.name));
+        $("#" + item.name).on("keydown", function(e) {
+          if (e.which === 13 || e.which === 32) {
+            e.preventDefault();
+            $(this).trigger("click");
+          }
+        });
       }
     }
     if (goomy.level === goomy.level_cap) {
