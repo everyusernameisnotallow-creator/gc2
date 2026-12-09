@@ -1188,8 +1188,8 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	align-items: center;
 	justify-content: center;
 	border: 1px solid #555;
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, #555, #171717 72%);
+	border-radius: 6px;
+	background: linear-gradient(145deg, #45404d, #171717 78%);
 	color: #e8d9ff;
 	font-size: 1.35rem;
 	font-weight: 800;
