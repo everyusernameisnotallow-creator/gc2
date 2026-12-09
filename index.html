@@ -79,8 +79,12 @@
 				</div>
 					<span class="upgrade-shop-tag">UPGRADES</span>
 				</div>
+			<div class="upgrade-shop-tabs" role="tablist" aria-label="Upgrade shop categories">
+				<button type="button" class="upgrade-shop-tab active" id="generators-tab" role="tab" aria-selected="true" aria-controls="generators-panel" data-shop-tab="generators">Generators</button>
+				<button type="button" class="upgrade-shop-tab" id="boosts-tab" role="tab" aria-selected="false" aria-controls="boosts-panel" data-shop-tab="boosts">Boost Upgrades</button>
+			</div>
+			<div class="upgrade-shop-panel" id="generators-panel" role="tabpanel" aria-labelledby="generators-tab">
 			<div class="generator-shop-section">
-				<h3 class="generator-shop-subheading">Generators</h3>
 				<div id="generators">
 					<div class="special-generator" id="cursor">
 						<img src="img/cursor.png" alt="" />
@@ -94,9 +98,10 @@
 					</div>
 				</div>
 			</div>
-				<h3 class="generator-shop-subheading upgrade-list-heading">Boost upgrades</h3>
-				<div id="items" aria-live="polite">
-				</div>
+			</div>
+			<div class="upgrade-shop-panel" id="boosts-panel" role="tabpanel" aria-labelledby="boosts-tab" hidden>
+				<div id="items" aria-live="polite"></div>
+			</div>
 			</section>
 
 		</div></div>
