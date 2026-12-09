@@ -602,9 +602,16 @@
       item = itemlist[_k];
       if (item.locked && item.unlock_condition()) {
         item.locked = false;
+      }
+      if (item.locked) {
+        if (!$("#" + item.name).length) {
+          $("#items").append("<div class='item upgrade-row upgrade-locked' id='" + item.name + "' aria-disabled='true'><span class='upgrade-row-icon' aria-hidden='true'>" + langs[lang]["" + item.name + "_name"].charAt(0) + "</span><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>LOCKED</span></div></div>");
+        }
+      } else if (!$("#" + item.name).length || $("#" + item.name).hasClass("upgrade-locked")) {
+        $("#" + item.name).remove();
         $("#items").append("<div class='item upgrade-row' id='" + item.name + "' role='button' tabindex='0' aria-label='Buy upgrade'><span class='upgrade-row-icon' aria-hidden='true'>" + langs[lang]["" + item.name + "_name"].charAt(0) + "</span><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>BUY</span></div></div>");
         $("#tooltips").append("<div class='item-tooltip' id='" + item.name + "_tooltip'></div>");
-        $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("				<br />				Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies				<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
+        $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("<br />Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
         $("#" + item.name + "_tooltip_cost").html(item.cost < 1e12 ? reprnum(Math.floor(item.cost)) : reprnum(Math.floor(item.cost), "long"));
         $("#" + item.name).qtip({
           content: {
@@ -620,12 +627,8 @@
             at: $(window).width() > 1024 ? "left center" : "top left",
             viewport: $(window)
           },
-          show: {
-            delay: 0
-          },
-          hide: {
-            delay: 100
-          }
+          show: { delay: 0 },
+          hide: { delay: 100 }
         });
         $("#" + item.name).click((function(name) {
           return function() {
